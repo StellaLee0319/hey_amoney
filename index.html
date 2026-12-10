@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>머니 레시피</title><link rel="stylesheet" href="style.css?v=20261210g"><script src="config.js?v=20261210g"></script><script src="guides.js?v=20261210g"></script><script src="challenge.js?v=20261210g"></script><script src="app.js?v=20261210g"></script></head><body>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>머니 레시피</title><link rel="stylesheet" href="style.css?v=20261210h"><script src="config.js?v=20261210h"></script><script src="guides.js?v=20261210h"></script><script src="challenge.js?v=20261210h"></script><script src="app.js?v=20261210h"></script></head><body>
 <main>
 <div class="wrap"><section class="hero hgrid">
  <div><span class="kicker">현직 마케팅 팀장의 퇴근 후 30분</span>
@@ -31,7 +31,7 @@ $('hs1').textContent=GUIDES.length+'개';
 const G_=id=>GUIDES.find(g=>g.id===id)||{};
 const RT=[['07:00','daily-report','출근 전, 할 일 자동 정리'],['12:30','golden-keyword','점심시간, 오늘의 키워드 1개'],['19:30','blog-write-flow','퇴근 후, 블로그 1편'],['21:00','shorts','자기 전, 쇼츠 대본 10분']];
 $('rt').innerHTML=RT.map(([t,id,s])=>'<a class="rrow" href="guide.html?id='+id+'"><span class="t">'+t+'</span><span><b>'+esc(s)+'</b><small>'+esc(G_(id).title||'')+'</small></span><span class="go">→</span></a>').join('');
-const ROUTES=[['A','본업 시간 줄이기','야근 줄이고 시간부터 확보',['daily-report','kakao-assistant','voice-notes','chat-knowledge']],['B','블로그로 부업','검색되는 글로 쌓는 수익',['golden-keyword','keyword-research','blog-write-flow','blog-shorts-link']],['C','숏폼·SNS 키우기','쇼츠·릴스·스레드로 알리기',['shorts','youtube-trend','instagram','threads']],['D','온라인 판매','스토어·커머스 부업',['price-calculator','detail-page','review-reply','brand-audit']]];
+const ROUTES=[['A','본업 시간 줄이기','야근 줄이고 시간부터 확보',['daily-report','kakao-assistant','voice-notes','hometax']],['B','블로그로 부업','검색되는 글로 쌓는 수익',['golden-keyword','keyword-research','blog-write-flow','content-planner']],['C','숏폼·SNS 키우기','쇼츠·릴스·스레드로 알리기',['shorts','youtube-trend','instagram','threads']],['D','온라인 판매','스토어·커머스 부업',['price-calculator','detail-page','review-reply','brand-audit']]];
 let RI=0;function drawRoute(){$('goals').innerHTML=ROUTES.map((r,i)=>'<button class="goal '+(i===RI?'on':'')+'" onclick="RI='+i+';drawRoute()"><span class="k">'+r[0]+'</span><br><b>'+r[1]+'</b><small>'+r[2]+'</small></button>').join('');
  $('route').innerHTML=ROUTES[RI][3].map(id=>{const g=G_(id);return '<a class="step" href="guide.html?id='+id+'"><div class="dot"></div><h3>'+esc(g.title)+'</h3><p>'+esc((g.effects||[])[0]||'')+'</p></a>';}).join('');}
 drawRoute();
