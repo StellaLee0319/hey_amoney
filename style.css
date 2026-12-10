@@ -83,3 +83,5 @@ main.wrap>h2{margin-top:48px}
 footer{background:var(--point);color:#94A3B8;margin-top:80px;padding:40px 0;font-size:13px}footer a{color:#CBD5E1}footer .fb{color:#fff;font-weight:800;font-size:16px;margin-bottom:6px}
 @media(max-width:860px){.hgrid,.split{grid-template-columns:1fr;gap:28px}.goals,.route,.flow,.badges{grid-template-columns:1fr 1fr}.route{gap:18px}.step .dot::after{display:none}.related{grid-template-columns:1fr}.day{grid-template-columns:56px minmax(0,1fr)}.day .pf{grid-column:2}}
 @media(max-width:640px){h1{font-size:34px}.row,.how{grid-template-columns:1fr}.how div{border-right:0;border-bottom:1px solid var(--line)}nav{display:none}.hero{padding-top:40px}.li{grid-template-columns:34px minmax(0,1fr);padding:14px}.li .c,.li .m{display:none}.cal{grid-template-columns:repeat(6,1fr)}.sec{padding:44px 0;margin:44px 0}}
+
+.blur{filter:blur(5px);user-select:none;pointer-events:none;color:var(--sub)}

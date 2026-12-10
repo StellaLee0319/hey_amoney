@@ -1,9 +1,9 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>30일 머니 루틴</title><link rel="stylesheet" href="style.css?v=20261210f"><script src="config.js?v=20261210f"></script><script src="guides.js?v=20261210f"></script><script src="challenge.js?v=20261210f"></script><script src="app.js?v=20261210f"></script></head><body>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>30일 머니 루틴</title><link rel="stylesheet" href="style.css?v=20261210g"><script src="config.js?v=20261210g"></script><script src="guides.js?v=20261210g"></script><script src="challenge.js?v=20261210g"></script><script src="app.js?v=20261210g"></script></head><body>
 <main class="wrap" style="max-width:920px">
 <section class="hero"><span class="kicker">30-DAY MONEY ROUTINE · 1기 사전 등록 중 · 얼리버드 29,000원</span><h1>퇴근 후 30분,<br><em>30일 머니 루틴</em></h1><p class="lead" id="pr"></p><div class="btns"><a class="btn dark" href="#join">사전 등록하기 (무료)</a><a class="btn ghost" href="#plan">30일 일정 보기</a></div></section>
 <h2 style="margin-top:24px">이렇게 진행돼요</h2><p class="h2sub">혼자 마음먹는 대신, 매일 정해진 미션 하나만 끝내면 돼요.</p>
 <div class="flow"><div><i>07:00</i><b>미션 메일 도착</b><p>오늘 할 일 1개와 복붙 프롬프트 링크</p></div><div><i>30분</i><b>퇴근 후 실행</b><p>완벽 말고 완료. 결과물 하나만 남기기</p></div><div><i>인증</i><b>스토리에 공유</b><p id="hs"></p></div><div><i>일요일</i><b>주간 회고</b><p>숫자로 기록하고 다음 주 시간 고정</p></div></div>
-<h2 id="plan" style="margin-top:56px">30일 일정</h2><p class="h2sub">1주 시간 만들기 → 2주 글로 쌓기 → 3주 영상으로 넓히기 → 4주 돈으로 잇기</p>
+<h2 id="plan" style="margin-top:56px">30일 일정</h2><p class="h2sub">1주 시간 만들기 → 2주 글로 쌓기 → 3주 영상으로 넓히기 → 4주 돈으로 잇기 · 세부 미션은 참가자에게만 공개돼요</p>
 <div class="weeks" id="weeks"></div>
 <h2 style="margin-top:56px">완주 체크포인트</h2><p class="h2sub">빠진 날이 있어도 괜찮아요. 오늘 미션부터 다시 하면 돼요.</p>
 <div class="badges"><div><b>7일</b>본업 시간 확보</div><div><b>14일</b>첫 블로그 글</div><div><b>21일</b>첫 숏폼 업로드</div><div><b>30일</b>첫 수익 링크 · 졸업 리포트</div></div>
@@ -17,5 +17,6 @@
 <script>shell('challenge.html');const CH=CHALLENGE;
 document.getElementById('pr').textContent=CH.promise+'. 프롬프트는 전부 복붙이라 AI를 처음 써도 괜찮아요.';
 document.getElementById('hs').textContent='@hey_amoney 태그 + '+CH.hashtag;
-document.getElementById('weeks').innerHTML=CH.weeks.map(w=>'<div class="wk"><div class="wh" style="background:'+w.color+'"><span class="big">W'+w.no+'</span><span><b>'+w.title+'</b><small>'+w.sub+'</small></span></div>'+CH.days.filter(x=>x.w===w.no).map(x=>{const g=x.g&&GUIDES.find(y=>y.id===x.g);return '<div class="day"><span class="dn">DAY '+String(x.d).padStart(2,'0')+'</span><span><b>'+esc(x.t)+'</b><p>'+esc(x.m)+'</p>'+(g?'<a href="guide.html?id='+g.id+'">레시피: '+esc(g.title)+' →</a>':'')+'</span><span class="pf">'+esc(x.proof)+'</span></div>';}).join('')+'</div>').join('');
+const FAKE=['오늘 30분 안에 끝내는 실행 미션과 복붙 프롬프트','따라 할 레시피 링크와 단계별 체크 포인트','결과물 하나 남기는 인증 방법'];
+document.getElementById('weeks').innerHTML=CH.weeks.map(w=>'<div class="wk"><div class="wh" style="background:'+w.color+'"><span class="big">W'+w.no+'</span><span><b>'+w.title+'</b><small>'+w.sub+'</small></span></div>'+CH.days.filter(x=>x.w===w.no).map(x=>'<div class="day"><span class="dn">DAY '+String(x.d).padStart(2,'0')+'</span><span><b>'+esc(x.t)+'</b><p class="blur">'+FAKE[x.d%2]+'</p></span><span class="pf blur">'+FAKE[2]+'</span></div>').join('')+'</div>').join('')+'<div class="notice" style="margin-top:4px">🔒 하루 미션 내용·프롬프트·인증 방법은 루틴이 시작되면 매일 아침 메일로 열려요.</div>';
 async function reg(e){e.preventDefault();const f=e.target;await Store.send('waitlist',{email:f.email.value,goal:f.goal.value,time:f.time.value});await Store.send('subscribers',{email:f.email.value,marketing:'Y',source:'challenge'});localStorage.setItem('subscriber_email',f.email.value);f.reset();document.getElementById('done').textContent='등록됐어요! 오픈 소식을 가장 먼저 보내 드릴게요.';return false;}</script></body></html>
