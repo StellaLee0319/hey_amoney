@@ -1,15 +1,46 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>무료 가이드</title><link rel="stylesheet" href="style.css?v=20261210b"><script src="config.js?v=20261210b"></script><script src="guides.js?v=20261210b"></script><script src="app.js?v=20261210b"></script></head><body>
-<main class="wrap"><section class="hero"><span class="eyebrow">The Free Library</span><h1>댓글로 요청받은 자료,<br><em>전부 무료</em>로 드려요</h1><p class="lead" id="tl"></p>
-<div class="herostats"><div><b id="hs1"></b>무료 AI 자료</div><div><b>복붙 1번</b>Claude·ChatGPT·Aside</div><div><b>0원</b>이메일 하나면 끝</div></div></section>
-<h2 style="margin-top:8px">🔥 가장 많이 찾는 자료</h2><div class="featured" id="feat"></div>
-<h2>전체 자료</h2><input class="search" id="q" placeholder="블로그, 쇼츠, 카톡, 상세페이지… 키워드로 찾기"><div class="chips" id="chips"></div><div class="small" id="count"></div><div class="grid" id="grid" style="margin-top:12px"></div>
-<div class="band"><div><h3>30일 AI 수익화 챌린지</h3><p>하루 하나씩, 퇴근 후 30분. 사전 등록하면 얼리버드 혜택을 가장 먼저 받아요.</p></div><a class="btn" href="challenge.html">사전 등록하기</a></div></main>
-<script>shell('index.html');document.getElementById('tl').textContent=C.tagline+'. 프롬프트와 스킬 설치 박스를 그대로 복사해서 바로 쓰세요.';document.getElementById('hs1').textContent=GUIDES.length+'개';
-const no=g=>String(GUIDES.indexOf(g)+1).padStart(2,'0');
-document.getElementById('feat').innerHTML=GUIDES.filter(g=>g.featured).map(g=>'<a class="feat" href="guide.html?id='+g.id+'"><span class="tag">'+g.category+'</span><h3>'+esc(g.title)+'</h3><p>'+esc(g.effects[0]||'')+'</p></a>').join('');
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>머니 레시피</title><link rel="stylesheet" href="style.css?v=20261210c"><script src="config.js?v=20261210c"></script><script src="guides.js?v=20261210c"></script><script src="challenge.js?v=20261210c"></script><script src="app.js?v=20261210c"></script></head><body>
+<main>
+<div class="wrap"><section class="hero hgrid">
+ <div><span class="kicker">현직 마케팅 팀장의 퇴근 후 30분</span>
+ <h1>월급은 그대로 두고,<br>수익 루트 <em>하나 더</em></h1>
+ <p class="lead" id="tl"></p>
+ <div class="btns"><a class="btn dark" href="#start">나한테 맞는 레시피 찾기</a><a class="btn ghost" href="challenge.html">30일 루틴 보기</a></div>
+ <div class="facts"><div><b class="num" id="hs1"></b>복붙 머니 레시피</div><div><b>30분</b>하루에 쓰는 시간</div><div><b>0원</b>이메일만 있으면 열람</div></div></div>
+ <div class="routine"><div class="rh">오늘의 머니 루틴 <span>@hey_amoney</span></div><div id="rt"></div></div>
+</section></div>
+
+<section class="sec" id="start"><div class="wrap">
+ <span class="kicker">START HERE</span><h2>어디서부터 시작할까요?</h2><p class="h2sub">목표를 고르면 순서대로 따라 할 레시피 4개를 골라 드려요.</p>
+ <div class="goals" id="goals"></div><div class="route" id="route"></div>
+</div></section>
+
+<div class="wrap"><span class="kicker">ALL RECIPES</span><h2>전체 머니 레시피</h2><p class="h2sub">전부 무료. 프롬프트와 스킬 설치 박스를 그대로 복사해서 쓰세요.</p>
+ <div class="toolbar"><div class="chips" id="chips"></div><input class="search" id="q" placeholder="블로그, 쇼츠, 카톡, 상세페이지… 찾기"></div>
+ <div class="small" id="count"></div><div class="list" id="grid"></div></div>
+
+<section class="sec"><div class="wrap split">
+ <div><span class="kicker">30-DAY ROUTINE</span><h2>혼자 하면 3일, 같이 하면 30일</h2><p class="h2sub" id="chp"></p>
+ <div class="btns"><a class="btn" href="challenge.html">30일 일정 보고 사전 등록</a></div></div>
+ <div class="cal" id="cal"></div>
+</div></section>
+</main>
+<script>shell('index.html');
+const $=id=>document.getElementById(id);
+$('tl').textContent=C.tagline+'. AI로 본업 시간을 줄이고, 그 시간으로 블로그·숏폼·판매 수익을 만드는 방법을 레시피로 정리했어요.';
+$('hs1').textContent=GUIDES.length+'개';
+const G_=id=>GUIDES.find(g=>g.id===id)||{};
+const RT=[['07:00','daily-report','출근 전, 할 일 자동 정리'],['12:30','golden-keyword','점심시간, 오늘의 키워드 1개'],['19:30','blog-write-flow','퇴근 후, 블로그 1편'],['21:00','shorts','자기 전, 쇼츠 대본 10분']];
+$('rt').innerHTML=RT.map(([t,id,s])=>'<a class="rrow" href="guide.html?id='+id+'"><span class="t">'+t+'</span><span><b>'+esc(s)+'</b><small>'+esc(G_(id).title||'')+'</small></span><span class="go">→</span></a>').join('');
+const ROUTES=[['A','본업 시간 줄이기','야근 줄이고 시간부터 확보',['daily-report','kakao-assistant','voice-notes','chat-knowledge']],['B','블로그로 부업','검색되는 글로 쌓는 수익',['golden-keyword','keyword-research','blog-write-flow','blog-shorts-link']],['C','숏폼·SNS 키우기','쇼츠·릴스·스레드로 알리기',['shorts','youtube-trend','instagram','threads']],['D','온라인 판매','스토어·커머스 부업',['price-calculator','detail-page','review-reply','brand-audit']]];
+let RI=0;function drawRoute(){$('goals').innerHTML=ROUTES.map((r,i)=>'<button class="goal '+(i===RI?'on':'')+'" onclick="RI='+i+';drawRoute()"><span class="k">'+r[0]+'</span><br><b>'+r[1]+'</b><small>'+r[2]+'</small></button>').join('');
+ $('route').innerHTML=ROUTES[RI][3].map(id=>{const g=G_(id);return '<a class="step" href="guide.html?id='+id+'"><div class="dot"></div><h3>'+esc(g.title)+'</h3><p>'+esc((g.effects||[])[0]||'')+'</p></a>';}).join('');}
+drawRoute();
 let cur='전체';const cats=['전체',...new Set(GUIDES.map(g=>g.category))];
-function render(){const q=document.getElementById('q').value.trim();const list=GUIDES.filter(g=>(cur==='전체'||g.category===cur)&&(!q||(g.title+g.skill+g.summary).includes(q)));
-document.getElementById('chips').innerHTML=cats.map(c=>'<button class="chip '+(c===cur?'on':'')+'" onclick="cur=\''+c+'\';render()">'+c+' '+(c==='전체'?GUIDES.length:GUIDES.filter(g=>g.category===c).length)+'</button>').join('');
-document.getElementById('count').textContent=list.length+'편 찾음';
-document.getElementById('grid').innerHTML=list.map(g=>'<a class="card" href="guide.html?id='+g.id+'"><div class="no">#'+no(g)+'</div><div><span class="tag">'+g.category+'</span></div><h3 style="margin-top:10px">'+esc(g.title)+'</h3><p>'+esc(g.summary)+'</p><div class="meta">스킬: '+esc(g.skill)+' · 읽는 데 '+g.minutes+'분</div></a>').join('');}
-document.getElementById('q').oninput=render;render();</script></body></html>
+function render(){const q=$('q').value.trim();const list=GUIDES.filter(g=>(cur==='전체'||g.category===cur)&&(!q||(g.title+g.skill+g.summary).includes(q)));
+ $('chips').innerHTML=cats.map(c=>'<button class="chip '+(c===cur?'on':'')+'" onclick="cur=\''+c+'\';render()">'+c+'</button>').join('');
+ $('count').textContent=list.length+'개 레시피';
+ $('grid').innerHTML=list.map(g=>'<a class="li" href="guide.html?id='+g.id+'"><span class="n">'+String(GUIDES.indexOf(g)+1).padStart(2,'0')+'</span><span><b>'+esc(g.title)+'</b><p>'+esc(g.summary)+'</p></span><span class="c">'+esc(g.category)+'</span><span class="m">'+g.minutes+'분 →</span></a>').join('');}
+$('q').oninput=render;render();
+$('chp').textContent=CHALLENGE.promise+'. 매일 아침 미션 하나, 30분이면 끝나요.';
+$('cal').innerHTML=CHALLENGE.days.map(x=>'<span style="background:'+CHALLENGE.weeks[x.w-1].color+'" title="'+esc(x.t)+'">'+x.d+'</span>').join('');
+</script></body></html>

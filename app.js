@@ -5,9 +5,9 @@ const num = n => Number(n||0).toLocaleString('ko-KR');
 function shell(active){
   document.title = (document.title ? document.title + ' · ' : '') + C.brand;
   const h = document.createElement('header'); h.className='top';
-  h.innerHTML = '<div class="wrap"><a class="logo" href="index.html">'+C.brand.replace(/(\S+)$/,'<b>$1</b>')+'</a><nav>'+
-   [['index.html','가이드'],['media-kit.html','미디어킷'],['challenge.html','30일 챌린지']].map(([u,t])=>'<a href="'+u+'" class="'+(active===u?'on':'')+'">'+t+'</a>').join('')+
-   '</nav><a class="cta-s" href="challenge.html">사전 등록</a></div>';
+  h.innerHTML = '<div class="wrap"><a class="logo" href="index.html"><i>₩</i>'+C.brand+'</a><nav>'+
+   [['index.html','머니 레시피'],['challenge.html','30일 루틴'],['media-kit.html','광고·제휴']].map(([u,t])=>'<a href="'+u+'" class="'+(active===u?'on':'')+'">'+t+'</a>').join('')+
+   '</nav><a class="cta-s" href="challenge.html">루틴 사전 등록</a></div>';
   document.body.prepend(h);
   const f = document.createElement('footer');
   f.innerHTML = '<div class="wrap"><div class="fb">'+C.brand+'</div>'+C.tagline+'<br><br>'+(C.email?'문의 <a href="mailto:'+C.email+'">'+C.email+'</a> · ':'광고 문의는 <a href="media-kit.html#inquiry">미디어킷 문의 폼</a> · ')+'<a href="'+C.instagram+'">인스타그램 '+C.handle+'</a> · <a href="privacy.html">개인정보 처리방침</a> · <a href="admin.html">관리</a></div>';
@@ -35,11 +35,11 @@ const Store = {
 };
 const unlocked = () => !!localStorage.getItem('subscriber_email');
 function gateForm(source){
-  return '<form onsubmit="return subscribe(event,\''+source+'\')"><h3>이메일 하나면 전부 열려요</h3><p class="small">프롬프트·스킬 설치 박스 전체와 새 가이드 소식을 보내 드려요.</p>'+
+  return '<form onsubmit="return subscribe(event,\''+source+'\')"><h3>머니 노트 무료로 받기</h3><p class="small">이메일을 남기면 모든 레시피의 프롬프트·설치 박스가 열리고, 새 레시피가 나오면 알려 드려요.</p>'+
    '<input name="email" type="email" required placeholder="이메일 주소"><input name="name" placeholder="이름 또는 닉네임 (선택)">'+
    '<label class="ck"><input type="checkbox" required>(필수) 개인정보 수집·이용 동의: 이메일을 자료 발송·소식 안내에 쓰고 구독 해지 시 삭제합니다. <a href="privacy.html">자세히</a></label>'+
    '<label class="ck"><input type="checkbox" name="marketing">(선택) 챌린지·강의·할인 등 광고성 정보 수신 동의</label>'+
-   '<button class="btn">무료로 열기</button></form>';
+   '<button class="btn dark">무료로 열기</button></form>';
 }
 async function subscribe(e, source){
   e.preventDefault(); const f=e.target; const email=f.email.value.trim();
