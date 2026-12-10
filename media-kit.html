@@ -1,0 +1,25 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>미디어킷</title><link rel="stylesheet" href="style.css"><script src="config.js"></script><script src="guides.js"></script><script src="pricing.js"></script><script src="app.js"></script></head><body>
+<main class="wrap"><section class="hero"><span class="eyebrow">Media Kit</span><h1 id="mh"></h1><p class="lead" id="ml"></p></section>
+<h2>한눈에 보기</h2><div class="stats" id="st"></div>
+<h2>오디언스</h2><div class="box" id="au"></div>
+<h2>협업 구성과 단가</h2><p class="small">견적은 게시 전에 확정됩니다. 예상 조회수는 최근 릴스 중앙값으로 보수적으로 잡았고 결과를 보장하지 않습니다. <span id="vat"></span></p><table id="rc"></table>
+<div class="box"><b>진행 순서</b><ol><li>문의 (브랜드·제품·희망 시기·예산)</li><li>견적 확정 → 스크립트 초안 1영업일 · 승인 후 50% 지급</li><li>검토 영상 5영업일 · 수정 2회 포함</li><li>게시 (12개월 유지)</li><li>게시 후 5영업일 안 잔금 50% · 성과 리포트 전달</li></ol></div>
+<h2 id="brh">함께한 브랜드</h2><div class="box" id="br"></div>
+<h2 id="inquiry">협업 문의</h2><div class="box"><form onsubmit="return inq(event)"><div class="row"><input name="company" required placeholder="회사·브랜드명"><input name="contact" required placeholder="담당자 이름"></div><div class="row"><input name="email" type="email" required placeholder="회신 받을 이메일"><input name="phone" placeholder="연락처 (선택)"></div>
+<input name="product" required placeholder="제품·서비스 (링크 환영)"><div class="row"><select name="package"><option>릴스 패키지</option><option>카드뉴스</option><option>스토리</option><option>패키지 + 추가 옵션</option><option>기타</option></select><input name="budget" placeholder="예산 범위 (예: 200~300만 원)"></div>
+<input name="timing" placeholder="희망 게시 시기"><textarea name="message" rows="4" placeholder="요청 사항"></textarea><label class="ck"><input type="checkbox" required>(필수) 문의 처리를 위한 개인정보 수집·이용 동의</label><button class="btn dark">문의 보내기</button><p class="small" id="ok"></p></form></div></main>
+<script>shell('media-kit.html');const ST=Object.assign({},C.stats),PR=C.pricing;
+document.getElementById('mh').innerHTML=esc(C.brand)+' <span style="color:var(--main)">'+esc(C.handle)+'</span>';
+document.getElementById('au').innerHTML='연령: '+esc(ST.audience.age)+'<br>성별: '+esc(ST.audience.gender||'-')+'<br>주요 국가: '+esc(ST.audience.country);
+document.getElementById('vat').textContent=PR.vatIncluded?'금액은 부가세 포함입니다.':'금액은 부가세 별도입니다.';
+if(!C.brands.length){document.getElementById('brh').remove();document.getElementById('br').remove();}else document.getElementById('br').textContent=C.brands.join(' · ');
+(async()=>{const L=await liveStats();let basis='기본값';
+ if(L){['avgReelViews','avgReelEngagement','igFollowers','monthlyViews','commentRate'].forEach(k=>{if(L[k]>0)ST[k]=L[k];}); if(L.count) basis='최근 릴스 '+Math.min(10,L.count)+'개 중앙값 자동 계산'; }
+ const subs=ST.emailSubscribers||(L&&L.subscribers)||0;
+ document.getElementById('ml').textContent=C.tagline+' · '+basis+' · '+new Date().toISOString().slice(0,10)+' 기준';
+ document.getElementById('st').innerHTML=[['인스타 팔로워',num(ST.igFollowers)],['릴스 조회 중앙값',num(ST.avgReelViews)],['릴스 참여 중앙값',num(ST.avgReelEngagement)],['최근 30일 조회',num(ST.monthlyViews)],['댓글률',ST.commentRate+'%'],['이메일 구독자',num(subs)]].map(([a,b])=>'<div class="stat"><b>'+b+'</b><span>'+a+'</span></div>').join('');
+ const RC=rateCard(ST,PR);
+ const rows=[['릴스 패키지','9:16 릴스 1편 + 댓글 자동 DM + '+(RC.shorts?'유튜브 쇼츠 동시 업로드 + ':'')+'광고 활용 30일 + 가이드 페이지',RC.pkg,1],['릴스 단독','릴스 1편 (12개월 유지)',RC.reel,1],['카드뉴스','4:5 캐러셀 1건',RC.card,0],['스토리 1컷','링크 스티커 포함',RC.story,0]];
+ document.getElementById('rc').innerHTML='<tr><th>구성</th><th>포함</th><th>기준가</th><th>CPM(1,000회당)</th></tr>'+rows.map(([a,b,v,k])=>'<tr><td><b>'+a+'</b></td><td>'+b+'</td><td class="price">'+won(v)+'~</td><td>'+(k&&RC.cpm(v)?won(RC.cpm(v)):'-')+'</td></tr>').join('');
+})();
+async function inq(e){e.preventDefault();const f=e.target;const d=Object.fromEntries(new FormData(f));await Store.send('inquiries',Object.assign(d,{status:'신규'}));f.reset();document.getElementById('ok').textContent='문의가 접수됐어요. 1영업일 안에 회신드릴게요.';return false;}</script></body></html>

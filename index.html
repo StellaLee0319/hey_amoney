@@ -1,0 +1,15 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>무료 가이드</title><link rel="stylesheet" href="style.css"><script src="config.js"></script><script src="guides.js"></script><script src="app.js"></script></head><body>
+<main class="wrap"><section class="hero"><span class="eyebrow">The Free Library</span><h1>댓글로 요청받은 자료,<br><em>전부 무료</em>로 드려요</h1><p class="lead" id="tl"></p>
+<div class="herostats"><div><b id="hs1"></b>무료 AI 자료</div><div><b>복붙 1번</b>Claude·ChatGPT·Aside</div><div><b>0원</b>이메일 하나면 끝</div></div></section>
+<h2 style="margin-top:8px">🔥 가장 많이 찾는 자료</h2><div class="featured" id="feat"></div>
+<h2>전체 자료</h2><input class="search" id="q" placeholder="블로그, 쇼츠, 카톡, 상세페이지… 키워드로 찾기"><div class="chips" id="chips"></div><div class="small" id="count"></div><div class="grid" id="grid" style="margin-top:12px"></div>
+<div class="band"><div><h3>30일 AI 수익화 챌린지</h3><p>하루 하나씩, 퇴근 후 30분. 사전 등록하면 얼리버드 혜택을 가장 먼저 받아요.</p></div><a class="btn" href="challenge.html">사전 등록하기</a></div></main>
+<script>shell('index.html');document.getElementById('tl').textContent=C.tagline+'. 프롬프트와 스킬 설치 박스를 그대로 복사해서 바로 쓰세요.';document.getElementById('hs1').textContent=GUIDES.length+'개';
+const no=g=>String(GUIDES.indexOf(g)+1).padStart(2,'0');
+document.getElementById('feat').innerHTML=GUIDES.filter(g=>g.featured).map(g=>'<a class="feat" href="guide.html?id='+g.id+'"><span class="tag">'+g.category+'</span><h3>'+esc(g.title)+'</h3><p>'+esc(g.effects[0]||'')+'</p></a>').join('');
+let cur='전체';const cats=['전체',...new Set(GUIDES.map(g=>g.category))];
+function render(){const q=document.getElementById('q').value.trim();const list=GUIDES.filter(g=>(cur==='전체'||g.category===cur)&&(!q||(g.title+g.skill+g.summary).includes(q)));
+document.getElementById('chips').innerHTML=cats.map(c=>'<button class="chip '+(c===cur?'on':'')+'" onclick="cur=\''+c+'\';render()">'+c+' '+(c==='전체'?GUIDES.length:GUIDES.filter(g=>g.category===c).length)+'</button>').join('');
+document.getElementById('count').textContent=list.length+'편 찾음';
+document.getElementById('grid').innerHTML=list.map(g=>'<a class="card" href="guide.html?id='+g.id+'"><div class="no">#'+no(g)+'</div><div><span class="tag">'+g.category+'</span></div><h3 style="margin-top:10px">'+esc(g.title)+'</h3><p>'+esc(g.summary)+'</p><div class="meta">스킬: '+esc(g.skill)+' · 읽는 데 '+g.minutes+'분</div></a>').join('');}
+document.getElementById('q').oninput=render;render();</script></body></html>

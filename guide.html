@@ -1,0 +1,10 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>가이드</title><link rel="stylesheet" href="style.css"><script src="config.js"></script><script src="guides.js"></script><script src="app.js"></script></head><body>
+<main class="wrap" id="m" style="max-width:820px"></main>
+<script>shell('index.html');const g=GUIDES.find(x=>x.id===new URLSearchParams(location.search).get('id'))||GUIDES[0];document.title=g.title+' · '+C.brand;
+const open=unlocked();
+let gateShown=false;const block=(id,label,text)=>'<div class="box"><h3>'+label+'</h3>'+(open?'<button class="copy" onclick="copyText(\''+id+'\',this)">복사</button><pre id="'+id+'">'+esc(text)+'</pre>':(gateShown?'<div class="locked"><pre>'+esc(text.slice(0,400))+'</pre><div class="gate"><span class="tag dark" style="font-size:14px;padding:8px 14px">🔒 위에서 이메일을 넣으면 함께 열려요</span></div></div>':(gateShown=true,'<div class="locked" style="min-height:470px"><pre style="max-height:470px">'+esc(text.slice(0,1200))+'</pre><div class="gate">'+gateForm(g.id)+'</div></div>')))+'</div>';
+document.getElementById('m').innerHTML='<section class="hero" style="padding-bottom:8px"><span class="tag">'+g.category+'</span><h1 style="font-size:36px">'+esc(g.title)+'</h1><p class="lead">'+esc(g.summary)+'</p><div class="meta">읽는 데 '+g.minutes+'분 · '+g.published+' 공개</div></section>'+
+'<div class="box"><h3>적용되면 이런 효과</h3><ul>'+g.effects.map(e=>'<li>'+esc(e)+'</li>').join('')+'</ul></div>'+
+block('p1','⚡ 복사해서 바로 쓰는 프롬프트',g.prompt)+block('p2','🧩 스킬로 설치하기 (Claude·Aside·ChatGPT)',g.install)+
+'<div class="box small">어디에 쓰나요? Claude(무료·Pro·Max)와 Aside는 설치 박스를 붙여넣으면 스킬로 저장됩니다. ChatGPT 무료·Plus는 프로젝트 지침에 붙여넣어 쓰세요.</div>';
+fetch && Store.send('views',{guide:g.id}).catch(()=>{});</script></body></html>
