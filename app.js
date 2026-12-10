@@ -35,16 +35,15 @@ const Store = {
 };
 const unlocked = () => !!localStorage.getItem('subscriber_email');
 function gateForm(source){
-  return '<form onsubmit="return subscribe(event,\''+source+'\')"><h3>머니 노트 무료로 받기</h3><p class="small">이메일을 남기면 모든 레시피의 프롬프트·설치 박스가 열리고, 새 레시피가 나오면 알려 드려요.</p>'+
-   '<input name="email" type="email" required placeholder="이메일 주소"><input name="name" placeholder="이름 또는 닉네임 (선택)">'+
-   '<label class="ck"><input type="checkbox" required>(필수) 개인정보 수집·이용 동의: 이메일을 자료 발송·소식 안내에 쓰고 구독 해지 시 삭제합니다. <a href="privacy.html">자세히</a></label>'+
-   '<label class="ck"><input type="checkbox" name="marketing">(선택) 챌린지·강의·할인 등 광고성 정보 수신 동의</label>'+
-   '<button class="btn dark">무료로 열기</button></form>';
+  return '<form onsubmit="return subscribe(event,\''+source+'\')"><h3>머니 노트 무료로 받기</h3><p class="small">이메일을 남기면 모든 레시피의 프롬프트·설치 박스가 열리고, 새 스킬이 나오면 알려 드려요.</p>'+
+   '<input name="email" type="email" required placeholder="이메일 주소">'+
+   '<button class="btn dark">무료로 열기</button>'+
+   '<p class="small" style="margin:10px 0 0;font-size:12px">이메일을 남기면 <a href="privacy.html">개인정보 처리방침</a>과 새 스킬·루틴 소식(광고 포함) 메일 수신에 동의하게 돼요. 메일 하단에서 언제든 해지할 수 있어요.</p></form>';
 }
 async function subscribe(e, source){
   e.preventDefault(); const f=e.target; const email=f.email.value.trim();
   localStorage.setItem('subscriber_email', email);
-  await Store.send('subscribers', {email, name:f.name.value.trim(), marketing:f.marketing.checked?'Y':'N', source});
+  await Store.send('subscribers', {email, marketing:'Y', source});
   location.reload(); return false;
 }
 function copyText(id, btn){ navigator.clipboard.writeText(document.getElementById(id).innerText); btn.textContent='복사됨!'; setTimeout(()=>btn.textContent='복사',1500); }
