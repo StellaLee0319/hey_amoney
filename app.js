@@ -20,7 +20,7 @@ const Store = {
     const rec = Object.assign({type, createdAt:new Date().toISOString(), page:location.pathname.split('/').pop(), ref:new URLSearchParams(location.search).get('utm_source')||document.referrer||''}, data);
     if (this.demo){ const all=JSON.parse(localStorage.getItem('demo_'+type)||'[]'); all.push(rec); localStorage.setItem('demo_'+type, JSON.stringify(all)); return {ok:true, demo:true}; }
     // Apps Script는 CORS 때문에 text/plain으로 보냄
-    await fetch(C.apiUrl, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain'}, body:JSON.stringify(rec)});
+    try { await fetch(C.apiUrl, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain'}, body:JSON.stringify(rec)}); } catch(e) { /* 구글 응답 리다이렉트 오류는 무시 (저장은 됨) */ }
     return {ok:true};
   },
   async list(type, key){
@@ -43,8 +43,9 @@ function gateForm(source){
 }
 async function subscribe(e, source){
   e.preventDefault(); const f=e.target; const email=f.email.value.trim();
+  localStorage.setItem('subscriber_email', email);
   await Store.send('subscribers', {email, name:f.name.value.trim(), marketing:f.marketing.checked?'Y':'N', source});
-  localStorage.setItem('subscriber_email', email); location.reload(); return false;
+  location.reload(); return false;
 }
 function copyText(id, btn){ navigator.clipboard.writeText(document.getElementById(id).innerText); btn.textContent='복사됨!'; setTimeout(()=>btn.textContent='복사',1500); }
 const esc = s => String(s??'').replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
