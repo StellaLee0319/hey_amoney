@@ -1,0 +1,55 @@
+{
+  "brand": "헤이머니 (HEY AMONEY)",
+  "updated": "2026-12-11",
+  "font": "Pretendard",
+  "base": {
+    "use": "프로필, 사이트, 블로그, 문서",
+    "colors": [
+      {
+        "role": "바탕",
+        "hex": "#F1F5F9",
+        "ratio": 60
+      },
+      {
+        "role": "메인",
+        "hex": "#2563EB",
+        "ratio": 30
+      },
+      {
+        "role": "포인트",
+        "hex": "#1E293B",
+        "ratio": 10
+      }
+    ]
+  },
+  "reels": {
+    "use": "인스타 릴스 커버, 유튜브 썸네일, 쇼츠",
+    "colors": [
+      {
+        "role": "메인 블루",
+        "hex": "#2563EB",
+        "ratio": 60
+      },
+      {
+        "role": "화이트",
+        "hex": "#FFFFFF",
+        "ratio": 15
+      },
+      {
+        "role": "크림",
+        "hex": "#FFF7ED",
+        "ratio": 10
+      },
+      {
+        "role": "오렌지",
+        "hex": "#F97316",
+        "ratio": 10
+      },
+      {
+        "role": "딥 네이비",
+        "hex": "#1E293B",
+        "ratio": 5
+      }
+    ]
+  }
+}
