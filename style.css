@@ -1,21 +1,22 @@
 @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css');
 /* 헤이머니 · 브랜드 색 60·30·10 : 바탕 #F1F5F9 · 메인 #2563EB · 포인트 #1E293B
+   강조(릴스 팔레트, 10% 이내): 오렌지 #F97316 · 크림 #FFF7ED — 로고 점·히어로 강조·상단 버튼에만 · 정본 brand/README.md
    콘셉트: '직장인의 머니 노트' — 시간표·가계부처럼 줄과 숫자로 정리된 화면 */
-:root{--bg:#F1F5F9;--main:#2563EB;--main-d:#1D4ED8;--main-l:#DBEAFE;--main-xl:#EFF6FF;--point:#1E293B;--sub:#64748B;--line:#E2E8F0;--line-d:#CBD5E1;--card:#FFFFFF;--r:10px}
+:root{--bg:#F1F5F9;--main:#2563EB;--main-d:#1D4ED8;--main-l:#DBEAFE;--main-xl:#EFF6FF;--point:#1E293B;--accent:#F97316;--accent-d:#EA580C;--cream:#FFF7ED;--sub:#64748B;--line:#E2E8F0;--line-d:#CBD5E1;--card:#FFFFFF;--r:10px}
 *{box-sizing:border-box}body{margin:0;font-family:Pretendard,system-ui,sans-serif;background:var(--bg);color:var(--point);line-height:1.65;-webkit-font-smoothing:antialiased}
 a{color:inherit}.wrap{max-width:1080px;margin:0 auto;padding:0 20px}.num,.mono{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
 /* 헤더 */
 header.top{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:10}
 header.top .wrap{display:flex;align-items:center;gap:28px;height:60px}
 .logo{font-weight:800;font-size:18px;text-decoration:none;color:var(--point);display:flex;align-items:center;gap:9px;letter-spacing:-.02em}
-.logo i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--point);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:800;box-shadow:inset 0 0 0 3px var(--main)}
+.logo i{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--main);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900;letter-spacing:-.04em}.logo i b{color:var(--accent);font-weight:900}
 nav{display:flex;gap:4px}nav a{text-decoration:none;color:var(--sub);font-weight:600;font-size:15px;padding:6px 12px;border-radius:8px}nav a.on{color:var(--point);background:var(--bg)}nav a:hover{color:var(--main)}
-.cta-s{margin-left:auto;border:1.5px solid var(--point);color:var(--point);padding:7px 14px;border-radius:8px;text-decoration:none;font-weight:700;font-size:14px}.cta-s:hover{background:var(--point);color:#fff}
+.cta-s{margin-left:auto;border:1.5px solid var(--accent);background:var(--accent);color:#fff;padding:7px 14px;border-radius:8px;text-decoration:none;font-weight:700;font-size:14px}.cta-s:hover{background:var(--accent-d);border-color:var(--accent-d);color:#fff}
 /* 공통 */
 .sec{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:64px 0;margin:64px 0}
 .kicker{display:inline-flex;align-items:center;gap:8px;color:var(--main);font-weight:700;font-size:14px}.kicker::before{content:'';width:18px;height:2px;background:var(--main)}
 .eyebrow{display:inline-block;color:var(--main);font-weight:700;font-size:14px;border-left:3px solid var(--main);padding-left:10px}
-h1{font-size:46px;line-height:1.2;margin:14px 0 16px;letter-spacing:-.035em}h1 em{font-style:normal;color:var(--main);background:linear-gradient(transparent 62%,var(--main-l) 62%)}
+h1{font-size:46px;line-height:1.2;margin:14px 0 16px;letter-spacing:-.035em}h1 em{font-style:normal;color:var(--accent);background:var(--cream);padding:0 .16em;border-radius:.16em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 h2{font-size:28px;letter-spacing:-.025em;margin:0 0 8px;line-height:1.3}h3{margin:0 0 6px;letter-spacing:-.015em}
 .h2sub{color:var(--sub);margin:0 0 26px}
 .lead{color:var(--sub);font-size:18px;max-width:620px}.small{font-size:13px;color:var(--sub)}

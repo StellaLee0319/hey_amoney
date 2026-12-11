@@ -5,7 +5,7 @@ const num = n => Number(n||0).toLocaleString('ko-KR');
 function shell(active){
   document.title = (document.title ? document.title + ' · ' : '') + C.brand;
   const h = document.createElement('header'); h.className='top';
-  h.innerHTML = '<div class="wrap"><a class="logo" href="index.html"><i>₩</i>'+C.brand+'</a><nav>'+
+  h.innerHTML = '<div class="wrap"><a class="logo" href="index.html"><i>H<b>.</b></i>'+C.brand+'</a><nav>'+
    [['index.html','머니 레시피'],['challenge.html','30일 루틴'],['media-kit.html','광고·제휴']].map(([u,t])=>'<a href="'+u+'" class="'+(active===u?'on':'')+'">'+t+'</a>').join('')+
    '</nav><a class="cta-s" href="challenge.html">루틴 사전 등록</a></div>';
   document.body.prepend(h);
